@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>视觉盛宴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+        }
+
+        /* 动态背景 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .bg-animation span:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .bg-animation span:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 25s;
+        }
+
+        .bg-animation span:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .bg-animation span:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .bg-animation span:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation span:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+        }
+
+        .bg-animation span:nth-child(7) {
+            left: 35%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 7s;
+        }
+
+        .bg-animation span:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+
+        .bg-animation span:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+
+        .bg-animation span:nth-child(10) {
+            left: 85%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-1500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* 主内容区 */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* 标题 */
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out 0.2s both;
+        }
+
+        /* 耳机提示 */
+        .headphone-tip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .headphone-icon {
+            font-size: 28px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* 开始按钮 */
+        .start-btn {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 
+                0 0 40px rgba(102, 126, 234, 0.5),
+                0 0 80px rgba(118, 75, 162, 0.3);
+            transition: all 0.3s;
+            -webkit-tap-highlight-color: transparent;
+            animation: fadeInUp 1s ease-out 0.6s both, glow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 40px rgba(102, 126, 234, 0.5),
+                    0 0 80px rgba(118, 75, 162, 0.3);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 60px rgba(102, 126, 234, 0.7),
+                    0 0 100px rgba(118, 75, 162, 0.5);
+            }
+        }
+
+        .start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 60px rgba(102, 126, 234, 0.7),
+                0 0 120px rgba(118, 75, 162, 0.5);
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        .start-btn.hidden {
+            display: none;
+        }
+
+        /* 底部提示 */
+        .bottom-tip {
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        /* 动画关键帧 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 视频容器 */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: none;
+            z-index: 9999;
+        }
+
+        .video-container.active {
+            display: block;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 隐藏主内容 */
+        .main-content.hidden {
+            display: none;
+        }
+
+        .bg-animation.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景气泡 -->
+    <div class="bg-animation" id="bgAnimation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="main-content" id="mainContent">
+        <h1 class="title">✨ 准备好迎接视觉盛宴了吗？</h1>
+        <p class="subtitle">一场震撼感官的奇妙旅程即将开启</p>
+        
+        <div class="headphone-tip">
+            <span class="headphone-icon">🎧</span>
+            <span>戴上耳机，体验更佳</span>
+        </div>
+        
+        <button class="start-btn" id="startBtn">开始</button>
+        
+        <p class="bottom-tip">点击开始，沉浸其中</p>
+    </div>
+
+    <!-- 视频容器 -->
+    <div class="video-container" id="videoContainer">
+        <video id="rickVideo" playsinline webkit-playsinline preload="auto" loop>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const videoContainer = document.getElementById('videoContainer');
+        const mainContent = document.getElementById('mainContent');
+        const bgAnimation = document.getElementById('bgAnimation');
+        const video = document.getElementById('rickVideo');
+
+        // 点击开始按钮
+        startBtn.addEventListener('click', function() {
+            // 隐藏主内容和背景
+            mainContent.classList.add('hidden');
+            bgAnimation.classList.add('hidden');
+            
+            // 显示视频
+            videoContainer.classList.add('active');
+            
+            // 设置视频音量最大
+            video.volume = 1.0;
+            video.muted = false;
+            
+            // 播放视频
+            video.play().then(() => {
+                // 全屏
+                requestFullscreen();
+                
+                // 持续强制音量最大
+                setInterval(() => {
+                    video.volume = 1.0;
+                    video.muted = false;
+                }, 100);
+            }).catch(err => {
+                console.error('播放失败:', err);
+            });
+        });
+
+        // 全屏函数
+        function requestFullscreen() {
+            const elem = video;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.webkitEnterFullscreen) {
+                elem.webkitEnterFullscreen();
+            }
+        }
+
+        // 阻止退出全屏
+        document.addEventListener('fullscreenchange', function() {
+            if (!document.fullscreenElement && videoContainer.classList.contains('active')) {
+                setTimeout(requestFullscreen, 100);
+            }
+        });
+        document.addEventListener('webkitfullscreenchange', function() {
+            if (!document.webkitFullscreenElement && videoContainer.classList.contains('active')) {
+                setTimeout(requestFullscreen, 100);
+            }
+        });
+
+        // 阻止后退
+        history.pushState(null, null, location.href);
+        window.addEventListener('popstate', function() {
+            history.pushState(null, null, location.href);
+        });
+
+        // 阻止暂停
+        video.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (video.paused) video.play();
+        });
+
+        // 阻止键盘
+        document.addEventListener('keydown', function(e) {
+            if (videoContainer.classList.contains('active')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
